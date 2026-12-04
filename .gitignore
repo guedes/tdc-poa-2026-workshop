@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+
+# Build / output
+dist/
+build/
+out/
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OpenCode local state (keep committed agent/skill/command definitions, ignore caches)
+.opencode/cache/
+.opencode/*.local.json
