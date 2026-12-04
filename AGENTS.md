@@ -7,3 +7,4 @@ Tecnologias: HTML, CSS e JavaScript (vanilla). Sem dependências ou bundlers.
 Arquivos em `app/`: `index.html`, `style.css`, `app.js`.
 Execução: abrir `app/index.html` no navegador.
 Persistência: `localStorage` (chave `pc-comparator`).
+Tarefas: `docs/tasks/` (um arquivo por tarefa).
