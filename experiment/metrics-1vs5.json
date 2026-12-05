@@ -1,0 +1,32 @@
+{
+  "interview": {
+    "in": 93021,
+    "out": 9612,
+    "reasoning": 10612,
+    "steps": 19
+  },
+  "reviewer": {
+    "in": 87192,
+    "out": 55629,
+    "reasoning": 0,
+    "steps": 23
+  },
+  "tester": {
+    "in": 17685,
+    "out": 1037,
+    "reasoning": 295,
+    "steps": 6
+  },
+  "auditor": {
+    "in": 21941,
+    "out": 5879,
+    "reasoning": 0,
+    "steps": 6
+  },
+  "total": {
+    "in": 219839,
+    "out": 72157,
+    "reasoning": 10907,
+    "steps": 54
+  }
+}

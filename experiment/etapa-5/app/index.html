@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Comparator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <h1>PC Comparator</h1>
+
+  <section class="card" id="section-cadastro">
+    <h2>Cadastrar computador</h2>
+    <form id="form-cadastro" novalidate>
+      <div class="grid">
+        <label>Nome
+          <input type="text" id="name" placeholder="Ex.: Desktop Gamer" required>
+        </label>
+        <label>CPU
+          <input type="text" id="cpu" placeholder="Ex.: Ryzen 5 5600" required>
+        </label>
+        <label>GPU
+          <input type="text" id="gpu" placeholder="Ex.: RTX 3060" required>
+        </label>
+        <label>RAM (GB)
+          <input type="number" id="ram" min="1" step="1" placeholder="16" required>
+        </label>
+        <label>Armazenamento (GB)
+          <input type="number" id="storage" min="1" step="1" placeholder="512" required>
+        </label>
+        <label>Preço (R$)
+          <input type="number" id="price" min="0.01" step="0.01" placeholder="5000.00" required>
+        </label>
+      </div>
+      <button type="submit" id="btn-cadastrar">Cadastrar</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card" id="section-lista">
+    <h2>Computadores cadastrados</h2>
+    <ul id="lista" class="lista"></ul>
+    <p id="lista-vazia" class="muted hidden">Nenhum computador cadastrado ainda.</p>
+  </section>
+
+  <section class="card" id="section-comparacao">
+    <h2>Comparar</h2>
+    <div class="selects">
+      <label>Computador A
+        <select id="select-a"><option value="">Selecione...</option></select>
+      </label>
+      <label>Computador B
+        <select id="select-b"><option value="">Selecione...</option></select>
+      </label>
+    </div>
+    <div id="comp-placeholder" class="muted">Selecione dois computadores para comparar.</div>
+    <div id="comp-table-wrap" class="hidden">
+      <table class="comp-table" id="comp-table">
+        <thead>
+          <tr>
+            <th>Especificação</th>
+            <th id="th-a"></th>
+            <th id="th-b"></th>
+          </tr>
+        </thead>
+        <tbody id="comp-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
