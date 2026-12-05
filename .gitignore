@@ -26,3 +26,6 @@ Thumbs.db
 # OpenCode local state (keep committed agent/skill/command definitions, ignore caches)
 .opencode/cache/
 .opencode/*.local.json
+
+# Experiment outputs (not committed)
+experiment/
