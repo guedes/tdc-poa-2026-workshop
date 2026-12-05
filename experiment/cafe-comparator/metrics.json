@@ -1,0 +1,188 @@
+{
+  "auditor.json": {
+    "in": 23506,
+    "out": 9141,
+    "reasoning": 0,
+    "steps": 7
+  },
+  "implementer-01-configurar-projeto-base.json": {
+    "in": 51004,
+    "out": 982,
+    "reasoning": 4645,
+    "steps": 19
+  },
+  "implementer-02-seed-cafes-memoria.json": {
+    "in": 36946,
+    "out": 1188,
+    "reasoning": 5674,
+    "steps": 15
+  },
+  "implementer-03-api-rest-cafes.json": {
+    "in": 56298,
+    "out": 1831,
+    "reasoning": 6826,
+    "steps": 23
+  },
+  "implementer-04-servidor-arquivos-estaticos.json": {
+    "in": 60732,
+    "out": 3578,
+    "reasoning": 8594,
+    "steps": 32
+  },
+  "implementer-05-frontend-lista-selecao.json": {
+    "in": 137364,
+    "out": 9754,
+    "reasoning": 8048,
+    "steps": 87
+  },
+  "implementer-06-frontend-tabela-comparativa.json": {
+    "in": 75482,
+    "out": 10978,
+    "reasoning": 9372,
+    "steps": 47
+  },
+  "implementer-07-estilizacao-css.json": {
+    "in": 68434,
+    "out": 2332,
+    "reasoning": 4266,
+    "steps": 32
+  },
+  "implementer-08-testes-automatizados.json": {
+    "in": 50783,
+    "out": 1793,
+    "reasoning": 5487,
+    "steps": 23
+  },
+  "implementer-09-documentacao-agents.json": {
+    "in": 5215,
+    "out": 426,
+    "reasoning": 916,
+    "steps": 10
+  },
+  "interview.json": {
+    "in": 55773,
+    "out": 10606,
+    "reasoning": 5587,
+    "steps": 37
+  },
+  "reviewer-01-configurar-projeto-base.json": {
+    "in": 30408,
+    "out": 13118,
+    "reasoning": 0,
+    "steps": 11
+  },
+  "reviewer-02-seed-cafes-memoria.json": {
+    "in": 30289,
+    "out": 11985,
+    "reasoning": 0,
+    "steps": 16
+  },
+  "reviewer-03-api-rest-cafes.json": {
+    "in": 30133,
+    "out": 10147,
+    "reasoning": 0,
+    "steps": 9
+  },
+  "reviewer-04-servidor-arquivos-estaticos.json": {
+    "in": 110293,
+    "out": 94547,
+    "reasoning": 0,
+    "steps": 33
+  },
+  "reviewer-05-frontend-lista-selecao.json": {
+    "in": 29648,
+    "out": 20645,
+    "reasoning": 0,
+    "steps": 17
+  },
+  "reviewer-06-frontend-tabela-comparativa.json": {
+    "in": 25212,
+    "out": 7819,
+    "reasoning": 0,
+    "steps": 8
+  },
+  "reviewer-07-estilizacao-css.json": {
+    "in": 33391,
+    "out": 26165,
+    "reasoning": 0,
+    "steps": 11
+  },
+  "reviewer-08-testes-automatizados.json": {
+    "in": 15532,
+    "out": 11588,
+    "reasoning": 0,
+    "steps": 8
+  },
+  "reviewer-09-documentacao-agents.json": {
+    "in": 23250,
+    "out": 7945,
+    "reasoning": 0,
+    "steps": 9
+  },
+  "task-create.json": {
+    "in": 42128,
+    "out": 1575,
+    "reasoning": 763,
+    "steps": 18
+  },
+  "tester-01-configurar-projeto-base.json": {
+    "in": 20725,
+    "out": 1976,
+    "reasoning": 1337,
+    "steps": 8
+  },
+  "tester-02-seed-cafes-memoria.json": {
+    "in": 32911,
+    "out": 1882,
+    "reasoning": 1476,
+    "steps": 9
+  },
+  "tester-03-api-rest-cafes.json": {
+    "in": 22489,
+    "out": 2512,
+    "reasoning": 2443,
+    "steps": 13
+  },
+  "tester-04-servidor-arquivos-estaticos.json": {
+    "in": 18741,
+    "out": 1925,
+    "reasoning": 980,
+    "steps": 10
+  },
+  "tester-05-frontend-lista-selecao.json": {
+    "in": 25245,
+    "out": 2623,
+    "reasoning": 2770,
+    "steps": 11
+  },
+  "tester-06-frontend-tabela-comparativa.json": {
+    "in": 19915,
+    "out": 2263,
+    "reasoning": 2008,
+    "steps": 13
+  },
+  "tester-07-estilizacao-css.json": {
+    "in": 21167,
+    "out": 2827,
+    "reasoning": 1733,
+    "steps": 12
+  },
+  "tester-08-testes-automatizados.json": {
+    "in": 21190,
+    "out": 1988,
+    "reasoning": 845,
+    "steps": 8
+  },
+  "tester-09-documentacao-agents.json": {
+    "in": 18145,
+    "out": 1619,
+    "reasoning": 868,
+    "steps": 7
+  },
+  "_total": {
+    "in": 1192349,
+    "out": 277758,
+    "reasoning": 74638,
+    "steps": 563
+  }
+}
