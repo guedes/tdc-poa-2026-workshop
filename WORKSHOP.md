@@ -47,6 +47,16 @@ git diff checkpoint/etapa-1..checkpoint/etapa-1-resposta
   commitadas de forma incremental para manter o "lastro" comparável.
 - Branches `*-resposta` são a referência do instrutor; não reescrevê-los.
 
+## Pipeline headless
+
+Execute todo o pipeline de agentes de forma automatizada com
+`./scripts/run-solution-cooker.sh <spec.md> <outdir> [--interactive]`.
+
+O script roda interview → task-create → (implementer → reviewer → tester por task)
+→ auditor, salvando logs, métricas e código em `<outdir>/`.
+
+Por padrão auto-responde (sim/OK/confirmo); com `--interactive` pausa para input.
+
 ## Fases
 
 - **Fase 1 (atual):** estrutura de branches, tags e documentação.

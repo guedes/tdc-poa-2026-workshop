@@ -24,4 +24,20 @@ git checkout etapa-1          # começa a etapa 1
 git diff etapa-1..etapa-1-resposta   # compara com a resposta esperada
 ```
 
+## Pipeline headless
+
+Execute todo o pipeline de agentes de forma automatizada:
+
+```bash
+./scripts/run-solution-cooker.sh <spec.md> <outdir> [--interactive]
+```
+
+Exemplo:
+```bash
+./scripts/run-solution-cooker.sh PROMPT-01.md ./meu-output
+```
+
+O script roda interview → task-create → (implementer → reviewer → tester por task) → auditor,
+salvando logs, métricas e código em `<outdir>/`.
+
 Consulte `WORKSHOP.md` para detalhes.
