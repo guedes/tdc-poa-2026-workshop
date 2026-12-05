@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Comparator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>PC Comparator</h1>
+
+    <section class="card">
+      <h2>Cadastrar computador</h2>
+      <form id="pc-form">
+        <div class="grid">
+          <label>Nome<input name="name" required placeholder="Ex: Desktop Gamer" /></label>
+          <label>CPU<input name="cpu" required placeholder="Ex: Ryzen 5 5600" /></label>
+          <label>GPU<input name="gpu" required placeholder="Ex: RTX 3060" /></label>
+          <label>RAM (GB)<input name="ram" type="number" min="1" required /></label>
+          <label>Storage (GB)<input name="storage" type="number" min="1" required /></label>
+          <label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required /></label>
+        </div>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Computadores cadastrados</h2>
+      <ul id="pc-list" class="pc-list"></ul>
+      <p id="empty" class="muted">Nenhum computador cadastrado.</p>
+    </section>
+
+    <section class="card">
+      <h2>Comparar</h2>
+      <div class="compare-selects">
+        <label>Computador A<select id="select-a"></select></label>
+        <label>Computador B<select id="select-b"></select></label>
+        <button id="compare-btn">Comparar</button>
+      </div>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
