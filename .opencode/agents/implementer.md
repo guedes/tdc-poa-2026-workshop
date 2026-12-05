@@ -1,6 +1,7 @@
 ---
 description: Implementa código para atender a uma spec ou tarefa.
 mode: primary
+model: opencode-go/beam-contributor
 permissions:
   - action: read
     resource: "WORKSHOP.md"

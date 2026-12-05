@@ -1,6 +1,7 @@
 ---
 description: Revisa código para corretude, regressões e qualidade.
 mode: subagent
+model: opencode-go/mimo-v2.6-flash
 permissions:
   - action: read
     resource: "WORKSHOP.md"
