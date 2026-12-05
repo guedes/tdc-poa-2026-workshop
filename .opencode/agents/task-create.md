@@ -1,6 +1,7 @@
 ---
 description: Transforma requisitos levantados em tarefas estruturadas.
 mode: primary
+model: opencode-go/beam-contributor
 permissions:
   - action: read
     resource: "WORKSHOP.md"
