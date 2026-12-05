@@ -1,6 +1,7 @@
 ---
 description: Executa testes e mede cobertura usando ferramentas determinísticas.
 mode: primary
+model: opencode-go/deepseek-v4.1-flash
 permissions:
   - action: read
     resource: "WORKSHOP.md"
