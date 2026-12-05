@@ -1,0 +1,10 @@
+{
+  "name": "cafe-comparator",
+  "version": "1.0.0",
+  "description": "Aplicação web full-stack local para comparar cafés lado a lado.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/*.js"  },
+  "private": true
+}
