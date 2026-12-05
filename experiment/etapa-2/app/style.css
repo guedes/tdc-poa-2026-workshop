@@ -1,0 +1,234 @@
+/* PC Comparator — tema claro, fontes do sistema, coluna única de ~960px.
+   O verde fica reservado ao destaque "Melhor" da tabela comparativa. */
+
+:root {
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-borda: #d9e2ec;
+  --cor-fundo-alternado: #f0f4f8;
+  --cor-erro: #9b1c1c;
+  --cor-destaque: #1b7f4b;
+  --cor-destaque-fundo: #e1f4e8;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background-color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-texto);
+  outline-offset: 2px;
+}
+
+/* Cabeçalho e layout geral */
+.cabecalho {
+  padding: 24px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  color: var(--cor-texto-suave);
+}
+
+.conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.secao {
+  margin-top: 32px;
+}
+
+.secao h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+/* Formulário de cadastro */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background-color: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.formulario-acoes {
+  grid-column: 1 / -1;
+}
+
+.botao {
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.botao-primario {
+  color: #fff;
+  background-color: var(--cor-texto);
+  border: 1px solid var(--cor-texto);
+}
+
+.botao-primario:hover {
+  background-color: #323f4b;
+}
+
+.botao-secundario {
+  padding: 4px 12px;
+  font-weight: inherit;
+  color: inherit;
+  background-color: #fff;
+  border: 1px solid var(--cor-borda);
+}
+
+.botao-secundario:hover {
+  border-color: var(--cor-texto);
+}
+
+/* Mensagens e dicas */
+.mensagem {
+  min-height: 1.5em; /* reserva a linha para o layout não pular quando a mensagem aparece */
+  margin: 8px 0 0;
+  color: var(--cor-texto-suave);
+}
+
+.mensagem-erro {
+  color: var(--cor-erro);
+}
+
+.dica {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Tabelas — em tela estreita rolam horizontalmente em vez de espremer as colunas */
+.tabela-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--cor-texto-suave);
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--cor-borda);
+  overflow-wrap: anywhere; /* texto longo quebra linha dentro da célula */
+}
+
+thead th {
+  font-size: 0.9rem;
+  background-color: var(--cor-fundo-alternado);
+}
+
+/* Colunas de conteúdo curto (checkbox, números, preço, botão): nunca quebram */
+.coluna-fixa {
+  width: 1%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* Colunas de texto livre: largura mínima para não virar uma letra por linha */
+.coluna-texto {
+  min-width: 7rem;
+}
+
+#lista table {
+  min-width: 700px;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--cor-fundo-alternado);
+}
+
+th[scope="row"] {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Lista vazia e placeholder da comparação */
+.aviso-vazio {
+  margin: 0;
+  padding: 16px;
+  color: var(--cor-texto-suave);
+  border: 1px dashed var(--cor-borda);
+  border-radius: 6px;
+}
+
+/* Destaque do melhor valor — único uso do verde na página */
+td.melhor {
+  font-weight: 700;
+  background-color: var(--cor-destaque-fundo);
+}
+
+.rotulo-melhor {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: var(--cor-destaque);
+  border-radius: 999px;
+}
+
+/* Tela estreita */
+@media (max-width: 640px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}

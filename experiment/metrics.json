@@ -1,0 +1,48 @@
+{
+  "etapa1": {
+    "plan": {
+      "in": 15893,
+      "out": 1862,
+      "reasoning": 5970,
+      "steps": 5
+    },
+    "build": {
+      "in": 68400,
+      "out": 19387,
+      "reasoning": 31911,
+      "steps": 26
+    },
+    "total": {
+      "in": 84293,
+      "out": 21249,
+      "reasoning": 37881,
+      "steps": 31
+    }
+  },
+  "etapa2": {
+    "interview": {
+      "in": 32284,
+      "out": 5330,
+      "reasoning": 18625,
+      "steps": 6
+    },
+    "tasks": {
+      "in": 47558,
+      "out": 5156,
+      "reasoning": 9833,
+      "steps": 5
+    },
+    "build": {
+      "in": 224672,
+      "out": 27948,
+      "reasoning": 42693,
+      "steps": 28
+    },
+    "total": {
+      "in": 304514,
+      "out": 38434,
+      "reasoning": 71151,
+      "steps": 39
+    }
+  }
+}
