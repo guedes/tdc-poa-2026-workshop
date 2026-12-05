@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Comparator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>PC Comparator</h1>
+    <p class="subtitulo">Cadastre computadores e compare dois lado a lado.</p>
+  </header>
+
+  <main class="conteudo">
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <section class="painel" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Cadastrar computador</h2>
+      <form id="form-computador" class="formulario">
+        <div class="campo campo-largo">
+          <label for="campo-nome">Nome</label>
+          <input id="campo-nome" name="nome" type="text" autocomplete="off" required placeholder="Ex.: PC Gamer Alpha">
+        </div>
+
+        <div class="campo">
+          <label for="campo-cpu">CPU</label>
+          <input id="campo-cpu" name="cpu" type="text" autocomplete="off" required placeholder="Ex.: Ryzen 5 5600">
+        </div>
+
+        <div class="campo">
+          <label for="campo-gpu">GPU</label>
+          <input id="campo-gpu" name="gpu" type="text" autocomplete="off" required placeholder="Ex.: RTX 3060 12 GB">
+        </div>
+
+        <div class="campo">
+          <label for="campo-ram">RAM (GB)</label>
+          <input id="campo-ram" name="ram" type="number" min="0" step="1" inputmode="numeric" required placeholder="16">
+        </div>
+
+        <div class="campo">
+          <label for="campo-armazenamento">Armazenamento (GB)</label>
+          <input id="campo-armazenamento" name="armazenamento" type="number" min="0" step="1" inputmode="numeric" required placeholder="512">
+        </div>
+
+        <div class="campo">
+          <label for="campo-preco">Preço (R$)</label>
+          <input id="campo-preco" name="preco" type="number" min="0" step="0.01" inputmode="decimal" required placeholder="4500">
+        </div>
+
+        <button type="submit" class="botao botao-primario campo-largo">Cadastrar</button>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Computadores cadastrados</h2>
+      <p id="contador-lista" class="contador"></p>
+      <p class="dica">Marque dois computadores para compará-los.</p>
+
+      <p id="lista-vazia" class="aviso" hidden>Nenhum computador cadastrado. Use o formulário para adicionar o primeiro.</p>
+      <ul id="lista-computadores" class="lista"></ul>
+    </section>
+
+    <section class="painel painel-largo" aria-labelledby="titulo-comparacao">
+      <h2 id="titulo-comparacao">Comparação</h2>
+
+      <p id="comparacao-vazia" class="aviso">Selecione dois computadores na lista para comparar.</p>
+
+      <div id="comparacao" hidden>
+        <div class="tabela-wrapper">
+          <table class="tabela-comparativa">
+            <caption class="visualmente-oculto">Comparação lado a lado das especificações e do preço dos dois computadores selecionados</caption>
+            <thead>
+              <tr>
+                <th scope="col">Especificação</th>
+                <th scope="col" id="comparacao-nome-a"></th>
+                <th scope="col" id="comparacao-nome-b"></th>
+              </tr>
+            </thead>
+            <tbody id="comparacao-corpo"></tbody>
+          </table>
+        </div>
+        <p class="legenda">Os valores destacados são os melhores de cada especificação: maior RAM, maior armazenamento e menor preço.</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="aviso">Esta aplicação precisa de JavaScript para funcionar.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "etapa2": {
+    "interview": {
+      "in": 32284,
+      "out": 5330,
+      "reasoning": 18625
+    },
+    "tasks": {
+      "in": 47558,
+      "out": 5156,
+      "reasoning": 9833
+    },
+    "build": {
+      "in": 224672,
+      "out": 27948,
+      "reasoning": 42693
+    },
+    "total": {
+      "in": 304514,
+      "out": 38434,
+      "reasoning": 71151
+    }
+  },
+  "etapa3": {
+    "implementer": {
+      "in": 40350,
+      "out": 25887,
+      "reasoning": 26347
+    },
+    "reviewer": {
+      "in": 24329,
+      "out": 14402,
+      "reasoning": 20875
+    },
+    "command_my_custom_reviewer": {
+      "in": 9756,
+      "out": 521,
+      "reasoning": 457
+    },
+    "total": {
+      "in": 64679,
+      "out": 40289,
+      "reasoning": 47222
+    }
+  }
+}
