@@ -35,14 +35,14 @@ fi
 mkdir -p "$OUTDIR/logs" "$OUTDIR/code"
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-WORKDIR="$(mktemp -d)"
+WORKDIR="$(mktemp -d -p /home/guedes)"
 trap 'rm -rf "$WORKDIR"' EXIT
 
 # Clona o repo para um diretório de trabalho isolado.
 git clone --local "$REPO_ROOT" "$WORKDIR" >/dev/null 2>&1
 # Usa o branch que contém todos os agentes (etapa-5), se existir.
-if git -C "$WORKDIR" rev-parse --verify etapa-5 >/dev/null 2>&1; then
-  git -C "$WORKDIR" checkout etapa-5 >/dev/null 2>&1
+if git -C "$WORKDIR" rev-parse --verify origin/etapa-5 >/dev/null 2>&1; then
+  git -C "$WORKDIR" checkout -b etapa-5 origin/etapa-5 >/dev/null 2>&1 || git -C "$WORKDIR" checkout etapa-5 >/dev/null 2>&1
 fi
 
 cd "$WORKDIR"
@@ -93,6 +93,7 @@ auto_respond() {
 
 # ---------------------------------------------------------------- 1. interview
 echo "==> [1/4] interview"
+
 LOG="$OUTDIR/logs/interview.json"
 : > "$LOG"
 run_json interview "Conduza a entrevista conforme SPEC.md anexado." "$LOG" "" "$WORKDIR/SPEC.md"
@@ -162,9 +163,9 @@ run_json auditor "Audite o projeto com foco em segurança. Reporte achados por s
 
 # ---------------------------------------------------------------- copiar código
 echo "==> copiando código gerado"
-cp -r "$WORKDIR/app" "$OUTDIR/code/" 2>/dev/null || true
-cp -r "$WORKDIR/tests" "$OUTDIR/code/" 2>/dev/null || true
-cp -r "$WORKDIR/docs" "$OUTDIR/code/" 2>/dev/null || true
+# Copia tudo do workdir (exceto .git, node_modules, .opencode) para code/
+rsync -a --exclude='.git' --exclude='node_modules' --exclude='.opencode' "$WORKDIR/" "$OUTDIR/code/" 2>/dev/null || \
+  (cd "$WORKDIR" && find . -path ./.git -prune -o -path ./node_modules -prune -o -path ./.opencode -prune -o -type f -print | while read -r f; do mkdir -p "$OUTDIR/code/$(dirname "$f")"; cp "$f" "$OUTDIR/code/$f"; done)
 
 # ---------------------------------------------------------------- métricas
 echo "==> agregando métricas"
