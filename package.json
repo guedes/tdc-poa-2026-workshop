@@ -1,0 +1,10 @@
+{
+  "name": "pc-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "coverage": "c8 node --test 'tests/**/*.test.js'",
+    "coverage:native": "node --test --experimental-test-coverage 'tests/**/*.test.js'"
+  }
+}
