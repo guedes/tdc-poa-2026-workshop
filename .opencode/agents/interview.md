@@ -1,6 +1,7 @@
 ---
 description: Entrevista o usuário até alcançar um entendimento compartilhado, mapeando uma árvore de design (design tree).
 mode: primary
+model: opencode-go/beam-contributor
 permissions:
   - action: read
     resource: "WORKSHOP.md"
