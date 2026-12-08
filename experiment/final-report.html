@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cafe Comparator — Métricas do Pipeline</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;background:#f4f6f8;color:#222}
+h1{margin:0 0 1rem}
+.card{background:#fff;padding:1.5rem;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.5rem .75rem;border:1px solid #e5e7eb;text-align:left}
+th{background:#f9fafb;cursor:pointer;user-select:none}
+th:hover{background:#e2e8f0}
+th.sorted{background:#dbeafe}
+tr:hover{background:#f1f5f9}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-weight:700;background:#eef2ff}
+.bar-row{display:flex;align-items:center;margin:.25rem 0}
+.label{width:260px;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{background:#2563eb;color:#fff;padding:.15rem .5rem;border-radius:4px;font-size:.75rem;min-width:40px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.stat{background:#f1f5f9;padding:1rem;border-radius:6px;text-align:center}
+.stat .v{font-size:1.5rem;font-weight:700}
+.stat .l{font-size:.8rem;color:#666}
+.legend{font-size:.8rem;color:#666;margin-top:.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.grad{width:200px;height:12px;border-radius:6px;background:linear-gradient(to right,rgba(40,167,69,.2),rgba(255,165,0,.45),rgba(220,53,69,.6))}
+.sort-arrow{font-size:.7rem;margin-left:.3rem}
+.controls{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+select{padding:.4rem .6rem;border:1px solid #ccc;border-radius:4px;font-size:.9rem}
+button.apply{padding:.4rem .8rem;border:none;border-radius:4px;background:#2563eb;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Cafe Comparator — Métricas do Pipeline Headless</h1>
+<div class="card summary">
+  <div class="stat"><div class="v">1,192,349</div><div class="l">Tokens de entrada</div></div>
+  <div class="stat"><div class="v">277,758</div><div class="l">Tokens de saída</div></div>
+  <div class="stat"><div class="v">74,638</div><div class="l">Raciocínio</div></div>
+  <div class="stat"><div class="v">563</div><div class="l">Steps</div></div>
+  <div class="stat"><div class="v">30</div><div class="l">Fases</div></div>
+  <div class="stat"><div class="v">153min</div><div class="l">Duração total</div></div>
+</div>
+<div class="card">
+  <h2>Top 10 fases por tokens de entrada</h2>
+  <div class="bar-row"><span class="label">implementer-05-frontend-lista-selecao.json</span><div class="bar" style="width:100%">137,364</div></div>
+<div class="bar-row"><span class="label">reviewer-04-servidor-arquivos-estaticos.json</span><div class="bar" style="width:80%">110,293</div></div>
+<div class="bar-row"><span class="label">implementer-06-frontend-tabela-comparativa.json</span><div class="bar" style="width:54%">75,482</div></div>
+<div class="bar-row"><span class="label">implementer-07-estilizacao-css.json</span><div class="bar" style="width:49%">68,434</div></div>
+<div class="bar-row"><span class="label">implementer-04-servidor-arquivos-estaticos.json</span><div class="bar" style="width:44%">60,732</div></div>
+<div class="bar-row"><span class="label">implementer-03-api-rest-cafes.json</span><div class="bar" style="width:40%">56,298</div></div>
+<div class="bar-row"><span class="label">interview.json</span><div class="bar" style="width:40%">55,773</div></div>
+<div class="bar-row"><span class="label">implementer-01-configurar-projeto-base.json</span><div class="bar" style="width:37%">51,004</div></div>
+<div class="bar-row"><span class="label">implementer-08-testes-automatizados.json</span><div class="bar" style="width:36%">50,783</div></div>
+<div class="bar-row"><span class="label">task-create.json</span><div class="bar" style="width:30%">42,128</div></div>
+
+</div>
+<div class="card">
+  <h2>Todas as fases (heatmap verde → laranja → vermelho; use o seletor ou clique no cabeçalho)</h2>
+  <div class="controls">
+    <label>Ordenar por:
+      <select id="sort-select" onchange="sortFromSelect()">
+        <option value="in-desc">In (maior primeiro)</option>
+        <option value="in-asc">In (menor primeiro)</option>
+        <option value="out-desc">Out (maior primeiro)</option>
+        <option value="out-asc">Out (menor primeiro)</option>
+        <option value="r-desc">Reasoning (maior primeiro)</option>
+        <option value="r-asc">Reasoning (menor primeiro)</option>
+        <option value="s-desc">Steps (maior primeiro)</option>
+        <option value="s-asc">Steps (menor primeiro)</option>
+        <option value="d-desc">Duração (maior primeiro)</option>
+        <option value="d-asc">Duração (menor primeiro)</option>
+        <option value="name-asc">Nome (A→Z)</option>
+        <option value="name-desc">Nome (Z→A)</option>
+      </select>
+    </label>
+    <button class="apply" onclick="sortFromSelect()">Aplicar</button>
+  </div>
+  <table id="tbl">
+  <thead><tr>
+    <th data-key="name" style="cursor:pointer" onclick="sort('name')">Fase <span class="sort-arrow"></span></th>
+    <th data-key="in" class="num" style="cursor:pointer" onclick="sort('in')">In <span class="sort-arrow"></span></th>
+    <th data-key="out" class="num" style="cursor:pointer" onclick="sort('out')">Out <span class="sort-arrow"></span></th>
+    <th data-key="r" class="num" style="cursor:pointer" onclick="sort('r')">Reasoning <span class="sort-arrow"></span></th>
+    <th data-key="s" class="num" style="cursor:pointer" onclick="sort('s')">Steps <span class="sort-arrow"></span></th>
+    <th data-key="d" class="num" style="cursor:pointer" onclick="sort('d')">Duração <span class="sort-arrow"></span></th>
+  </tr></thead>
+  <tbody>
+  <tr data-in='137364' data-out='9754' data-r='8048' data-s='87' data-d='443'><td>implementer-05-frontend-lista-selecao.json</td><td class='num' style='background:rgba(220,53,69,0.60)'>137,364</td><td class='num' style='background:rgba(84,166,54,0.20)'>9,754</td><td class='num' style='background:rgba(229,84,49,0.54)'>8,048</td><td class='num' style='background:rgba(220,53,69,0.60)'>87</td><td class='num' style='background:rgba(108,166,47,0.23)'>443s</td></tr>
+<tr data-in='110293' data-out='94547' data-r='0' data-s='33' data-d='2786'><td>reviewer-04-servidor-arquivos-estaticos.json</td><td class='num' style='background:rgba(233,97,41,0.52)'>110,293</td><td class='num' style='background:rgba(220,53,69,0.60)'>94,547</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(203,165,16,0.34)'>33</td><td class='num' style='background:rgba(220,53,69,0.60)'>2,786s</td></tr>
+<tr data-in='75482' data-out='10978' data-r='9372' data-s='47' data-d='273'><td>implementer-06-frontend-tabela-comparativa.json</td><td class='num' style='background:rgba(251,153,6,0.42)'>75,482</td><td class='num' style='background:rgba(89,166,52,0.21)'>10,978</td><td class='num' style='background:rgba(220,53,69,0.60)'>9,372</td><td class='num' style='background:rgba(252,155,5,0.42)'>47</td><td class='num' style='background:rgba(82,166,55,0.20)'>273s</td></tr>
+<tr data-in='68434' data-out='2332' data-r='4266' data-s='32' data-d='146'><td>implementer-07-estilizacao-css.json</td><td class='num' style='background:rgba(254,165,0,0.40)'>68,434</td><td class='num' style='background:rgba(50,166,65,0.16)'>2,332</td><td class='num' style='background:rgba(235,165,6,0.38)'>4,266</td><td class='num' style='background:rgba(198,165,18,0.33)'>32</td><td class='num' style='background:rgba(62,166,61,0.18)'>146s</td></tr>
+<tr data-in='60732' data-out='3578' data-r='8594' data-s='32' data-d='103'><td>implementer-04-servidor-arquivos-estaticos.json</td><td class='num' style='background:rgba(230,165,7,0.37)'>60,732</td><td class='num' style='background:rgba(56,166,63,0.17)'>3,578</td><td class='num' style='background:rgba(225,71,57,0.57)'>8,594</td><td class='num' style='background:rgba(198,165,18,0.33)'>32</td><td class='num' style='background:rgba(55,166,63,0.17)'>103s</td></tr>
+<tr data-in='56298' data-out='1831' data-r='6826' data-s='23' data-d='73'><td>implementer-03-api-rest-cafes.json</td><td class='num' style='background:rgba(216,165,12,0.35)'>56,298</td><td class='num' style='background:rgba(48,166,66,0.16)'>1,831</td><td class='num' style='background:rgba(239,113,31,0.49)'>6,826</td><td class='num' style='background:rgba(153,165,32,0.28)'>23</td><td class='num' style='background:rgba(51,166,65,0.16)'>73s</td></tr>
+<tr data-in='55773' data-out='10606' data-r='5587' data-s='37' data-d='188'><td>interview.json</td><td class='num' style='background:rgba(214,165,12,0.35)'>55,773</td><td class='num' style='background:rgba(88,166,53,0.21)'>10,606</td><td class='num' style='background:rgba(248,143,13,0.44)'>5,587</td><td class='num' style='background:rgba(222,165,10,0.36)'>37</td><td class='num' style='background:rgba(69,166,59,0.18)'>188s</td></tr>
+<tr data-in='51004' data-out='982' data-r='4645' data-s='19' data-d='67'><td>implementer-01-configurar-projeto-base.json</td><td class='num' style='background:rgba(199,165,17,0.34)'>51,004</td><td class='num' style='background:rgba(44,166,67,0.16)'>982</td><td class='num' style='background:rgba(253,165,0,0.40)'>4,645</td><td class='num' style='background:rgba(133,166,38,0.26)'>19</td><td class='num' style='background:rgba(50,166,65,0.16)'>67s</td></tr>
+<tr data-in='50783' data-out='1793' data-r='5487' data-s='23' data-d='844'><td>implementer-08-testes-automatizados.json</td><td class='num' style='background:rgba(198,165,17,0.33)'>50,783</td><td class='num' style='background:rgba(48,166,66,0.16)'>1,793</td><td class='num' style='background:rgba(249,145,11,0.43)'>5,487</td><td class='num' style='background:rgba(153,165,32,0.28)'>23</td><td class='num' style='background:rgba(170,165,27,0.30)'>844s</td></tr>
+<tr data-in='42128' data-out='1575' data-r='763' data-s='18' data-d='55'><td>task-create.json</td><td class='num' style='background:rgba(171,165,26,0.30)'>42,128</td><td class='num' style='background:rgba(47,166,66,0.16)'>1,575</td><td class='num' style='background:rgba(75,166,57,0.19)'>763</td><td class='num' style='background:rgba(128,166,40,0.25)'>18</td><td class='num' style='background:rgba(48,166,66,0.16)'>55s</td></tr>
+<tr data-in='36946' data-out='1188' data-r='5674' data-s='15' data-d='66'><td>implementer-02-seed-cafes-memoria.json</td><td class='num' style='background:rgba(155,165,31,0.28)'>36,946</td><td class='num' style='background:rgba(45,166,67,0.16)'>1,188</td><td class='num' style='background:rgba(247,141,14,0.44)'>5,674</td><td class='num' style='background:rgba(114,166,45,0.24)'>15</td><td class='num' style='background:rgba(50,166,65,0.16)'>66s</td></tr>
+<tr data-in='33391' data-out='26165' data-r='0' data-s='11' data-d='735'><td>reviewer-07-estilizacao-css.json</td><td class='num' style='background:rgba(144,166,35,0.27)'>33,391</td><td class='num' style='background:rgba(158,165,30,0.29)'>26,165</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(94,166,51,0.21)'>11</td><td class='num' style='background:rgba(153,165,32,0.28)'>735s</td></tr>
+<tr data-in='32911' data-out='1882' data-r='1476' data-s='9' data-d='47'><td>tester-02-seed-cafes-memoria.json</td><td class='num' style='background:rgba(143,166,35,0.27)'>32,911</td><td class='num' style='background:rgba(48,166,66,0.16)'>1,882</td><td class='num' style='background:rgba(107,166,47,0.23)'>1,476</td><td class='num' style='background:rgba(84,166,54,0.20)'>9</td><td class='num' style='background:rgba(47,166,66,0.16)'>47s</td></tr>
+<tr data-in='30408' data-out='13118' data-r='0' data-s='11' data-d='403'><td>reviewer-01-configurar-projeto-base.json</td><td class='num' style='background:rgba(135,166,38,0.26)'>30,408</td><td class='num' style='background:rgba(99,166,49,0.22)'>13,118</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(94,166,51,0.21)'>11</td><td class='num' style='background:rgba(102,166,49,0.22)'>403s</td></tr>
+<tr data-in='30289' data-out='11985' data-r='0' data-s='16' data-d='513'><td>reviewer-02-seed-cafes-memoria.json</td><td class='num' style='background:rgba(134,166,38,0.26)'>30,289</td><td class='num' style='background:rgba(94,166,51,0.21)'>11,985</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(119,166,43,0.24)'>16</td><td class='num' style='background:rgba(119,166,43,0.24)'>513s</td></tr>
+<tr data-in='30133' data-out='10147' data-r='0' data-s='9' data-d='302'><td>reviewer-03-api-rest-cafes.json</td><td class='num' style='background:rgba(134,166,38,0.26)'>30,133</td><td class='num' style='background:rgba(86,166,54,0.20)'>10,147</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(84,166,54,0.20)'>9</td><td class='num' style='background:rgba(86,166,54,0.20)'>302s</td></tr>
+<tr data-in='29648' data-out='20645' data-r='0' data-s='17' data-d='567'><td>reviewer-05-frontend-lista-selecao.json</td><td class='num' style='background:rgba(132,166,39,0.26)'>29,648</td><td class='num' style='background:rgba(133,166,38,0.26)'>20,645</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(124,166,42,0.25)'>17</td><td class='num' style='background:rgba(127,166,40,0.25)'>567s</td></tr>
+<tr data-in='25245' data-out='2623' data-r='2770' data-s='11' data-d='67'><td>tester-05-frontend-lista-selecao.json</td><td class='num' style='background:rgba(119,166,43,0.24)'>25,245</td><td class='num' style='background:rgba(51,166,65,0.16)'>2,623</td><td class='num' style='background:rgba(167,165,28,0.30)'>2,770</td><td class='num' style='background:rgba(94,166,51,0.21)'>11</td><td class='num' style='background:rgba(50,166,65,0.16)'>67s</td></tr>
+<tr data-in='25212' data-out='7819' data-r='0' data-s='8' data-d='227'><td>reviewer-06-frontend-tabela-comparativa.json</td><td class='num' style='background:rgba(118,166,43,0.24)'>25,212</td><td class='num' style='background:rgba(75,166,57,0.19)'>7,819</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(79,166,56,0.20)'>8</td><td class='num' style='background:rgba(75,166,57,0.19)'>227s</td></tr>
+<tr data-in='23506' data-out='9141' data-r='0' data-s='7' data-d='240'><td>auditor.json</td><td class='num' style='background:rgba(113,166,45,0.24)'>23,506</td><td class='num' style='background:rgba(81,166,55,0.20)'>9,141</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(74,166,57,0.19)'>7</td><td class='num' style='background:rgba(77,166,57,0.19)'>240s</td></tr>
+<tr data-in='23250' data-out='7945' data-r='0' data-s='9' data-d='386'><td>reviewer-09-documentacao-agents.json</td><td class='num' style='background:rgba(112,166,45,0.23)'>23,250</td><td class='num' style='background:rgba(76,166,57,0.19)'>7,945</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(84,166,54,0.20)'>9</td><td class='num' style='background:rgba(99,166,49,0.22)'>386s</td></tr>
+<tr data-in='22489' data-out='2512' data-r='2443' data-s='13' data-d='70'><td>tester-03-api-rest-cafes.json</td><td class='num' style='background:rgba(110,166,46,0.23)'>22,489</td><td class='num' style='background:rgba(51,166,65,0.16)'>2,512</td><td class='num' style='background:rgba(152,165,33,0.28)'>2,443</td><td class='num' style='background:rgba(104,166,48,0.22)'>13</td><td class='num' style='background:rgba(50,166,65,0.16)'>70s</td></tr>
+<tr data-in='21190' data-out='1988' data-r='845' data-s='8' data-d='35'><td>tester-08-testes-automatizados.json</td><td class='num' style='background:rgba(106,166,47,0.23)'>21,190</td><td class='num' style='background:rgba(49,166,66,0.16)'>1,988</td><td class='num' style='background:rgba(78,166,56,0.20)'>845</td><td class='num' style='background:rgba(79,166,56,0.20)'>8</td><td class='num' style='background:rgba(45,166,67,0.16)'>35s</td></tr>
+<tr data-in='21167' data-out='2827' data-r='1733' data-s='12' data-d='43'><td>tester-07-estilizacao-css.json</td><td class='num' style='background:rgba(106,166,47,0.23)'>21,167</td><td class='num' style='background:rgba(52,166,64,0.16)'>2,827</td><td class='num' style='background:rgba(119,166,43,0.24)'>1,733</td><td class='num' style='background:rgba(99,166,49,0.22)'>12</td><td class='num' style='background:rgba(46,166,66,0.16)'>43s</td></tr>
+<tr data-in='20725' data-out='1976' data-r='1337' data-s='8' data-d='45'><td>tester-01-configurar-projeto-base.json</td><td class='num' style='background:rgba(104,166,48,0.23)'>20,725</td><td class='num' style='background:rgba(48,166,66,0.16)'>1,976</td><td class='num' style='background:rgba(101,166,49,0.22)'>1,337</td><td class='num' style='background:rgba(79,166,56,0.20)'>8</td><td class='num' style='background:rgba(46,166,66,0.16)'>45s</td></tr>
+<tr data-in='19915' data-out='2263' data-r='2008' data-s='13' data-d='45'><td>tester-06-frontend-tabela-comparativa.json</td><td class='num' style='background:rgba(102,166,48,0.22)'>19,915</td><td class='num' style='background:rgba(50,166,65,0.16)'>2,263</td><td class='num' style='background:rgba(132,166,39,0.26)'>2,008</td><td class='num' style='background:rgba(104,166,48,0.22)'>13</td><td class='num' style='background:rgba(47,166,66,0.16)'>45s</td></tr>
+<tr data-in='18741' data-out='1925' data-r='980' data-s='10' data-d='42'><td>tester-04-servidor-arquivos-estaticos.json</td><td class='num' style='background:rgba(98,166,50,0.22)'>18,741</td><td class='num' style='background:rgba(48,166,66,0.16)'>1,925</td><td class='num' style='background:rgba(84,166,54,0.20)'>980</td><td class='num' style='background:rgba(89,166,53,0.21)'>10</td><td class='num' style='background:rgba(46,166,66,0.16)'>42s</td></tr>
+<tr data-in='18145' data-out='1619' data-r='868' data-s='7' data-d='30'><td>tester-09-documentacao-agents.json</td><td class='num' style='background:rgba(96,166,50,0.22)'>18,145</td><td class='num' style='background:rgba(47,166,66,0.16)'>1,619</td><td class='num' style='background:rgba(79,166,56,0.20)'>868</td><td class='num' style='background:rgba(74,166,57,0.19)'>7</td><td class='num' style='background:rgba(44,166,67,0.16)'>30s</td></tr>
+<tr data-in='15532' data-out='11588' data-r='0' data-s='8' data-d='312'><td>reviewer-08-testes-automatizados.json</td><td class='num' style='background:rgba(88,166,53,0.21)'>15,532</td><td class='num' style='background:rgba(92,166,52,0.21)'>11,588</td><td class='num' style='background:rgba(40,167,69,0.15)'>0</td><td class='num' style='background:rgba(79,166,56,0.20)'>8</td><td class='num' style='background:rgba(88,166,53,0.21)'>312s</td></tr>
+<tr data-in='5215' data-out='426' data-r='916' data-s='10' data-d='15'><td>implementer-09-documentacao-agents.json</td><td class='num' style='background:rgba(56,166,63,0.17)'>5,215</td><td class='num' style='background:rgba(41,166,68,0.15)'>426</td><td class='num' style='background:rgba(82,166,55,0.20)'>916</td><td class='num' style='background:rgba(89,166,53,0.21)'>10</td><td class='num' style='background:rgba(42,166,68,0.15)'>15s</td></tr>
+
+  <tr class="total"><td>TOTAL</td><td class="num">1,192,349</td><td class="num">277,758</td><td class="num">74,638</td><td class="num">563</td><td class="num">9,165s</td></tr>
+  </tbody>
+  </table>
+  <div class="legend">Escala: <div class="grad"></div> verde (baixo) → laranja (médio) → vermelho (alto)</div>
+</div>
+<p style="color:#888;font-size:.8rem">Gerado a partir de metrics.json do experimento cafe-comparator.</p>
+
+<script>
+var sortKey='in', sortDir=-1;
+function getVal(tr,key){
+  if(key==='name') return tr.cells[0].textContent.toLowerCase();
+  return parseFloat(tr.dataset[key]);
+}
+function sort(key){
+  if(sortKey===key) sortDir*=-1; else {sortKey=key; sortDir=-1;}
+  var tbl=document.getElementById('tbl');
+  var tbody=tbl.querySelector('tbody');
+  var totalRow=tbody.querySelector('tr.total');
+  var rows=Array.from(tbody.querySelectorAll('tr:not(.total)'));
+  rows.sort(function(a,b){
+    var va=getVal(a,key), vb=getVal(b,key);
+    if(typeof va==='string') return va<vb?-sortDir:(va>vb?sortDir:0);
+    return (va-vb)*sortDir;
+  });
+  rows.forEach(function(r){tbody.insertBefore(r,totalRow);});
+  tbl.querySelectorAll('th').forEach(function(th){
+    th.classList.remove('sorted');
+    var arrow=th.querySelector('.sort-arrow');
+    if(arrow) arrow.textContent='';
+  });
+  var th=tbl.querySelector('th[data-key="'+key+'"]');
+  if(th){th.classList.add('sorted');var arrow=th.querySelector('.sort-arrow');if(arrow) arrow.textContent=sortDir<0?'▼':'▲';}
+  var sel=document.getElementById('sort-select');
+  if(sel) sel.value=key+(sortDir<0?'-desc':'-asc');
+}
+function sortFromSelect(){
+  var v=document.getElementById('sort-select').value;
+  var key=v.split('-')[0];
+  var dir=v.endsWith('asc')?1:-1;
+  sortKey=key; sortDir=dir;
+  // re-run sort logic with forced dir
+  var tbl=document.getElementById('tbl');
+  var tbody=tbl.querySelector('tbody');
+  var totalRow=tbody.querySelector('tr.total');
+  var rows=Array.from(tbody.querySelectorAll('tr:not(.total)'));
+  rows.sort(function(a,b){
+    var va=getVal(a,key), vb=getVal(b,key);
+    if(typeof va==='string') return va<vb?-sortDir:(va>vb?sortDir:0);
+    return (va-vb)*sortDir;
+  });
+  rows.forEach(function(r){tbody.insertBefore(r,totalRow);});
+  tbl.querySelectorAll('th').forEach(function(th){
+    th.classList.remove('sorted');
+    var arrow=th.querySelector('.sort-arrow');
+    if(arrow) arrow.textContent='';
+  });
+  var th=tbl.querySelector('th[data-key="'+key+'"]');
+  if(th){th.classList.add('sorted');var arrow=th.querySelector('.sort-arrow');if(arrow) arrow.textContent=sortDir<0?'▼':'▲';}
+}
+window.sort=sort;
+document.querySelectorAll('th[data-key]').forEach(function(th){
+  th.addEventListener('click',function(){sort(th.dataset.key);});
+});
+sort('in');
+</script>
+
+</body>
+</html>
