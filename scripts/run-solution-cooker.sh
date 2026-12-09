@@ -174,17 +174,22 @@ import json, glob, os, sys
 outdir=sys.argv[1]
 logs=sorted(glob.glob(os.path.join(outdir,'logs','*.json')))
 def tot(f):
-    t={'in':0,'out':0,'reasoning':0,'steps':0}
+    t={'in':0,'out':0,'reasoning':0,'steps':0,'duration_ms':0}
+    ts=[]
     for line in open(f):
         line=line.strip()
         if not line: continue
         try: o=json.loads(line)
         except: continue
+        if 'timestamp' in o and isinstance(o['timestamp'],(int,float)):
+            ts.append(o['timestamp'])
         p=o.get('part',{})
         if p.get('type')=='step-finish':
             tk=p.get('tokens',{})
             t['in']+=tk.get('input',0); t['out']+=tk.get('output',0)
             t['reasoning']+=tk.get('reasoning',0); t['steps']+=1
+    if ts:
+        t['duration_ms']=max(ts)-min(ts)
     return t
 metrics={}
 for f in logs:
